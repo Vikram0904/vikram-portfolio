@@ -1,6 +1,6 @@
 /* ==========================================================================
    ENTERPRISE INTEGRATIONS & WORKFLOW AUTOMATION ARCHITECTURE SECTION
-   Pixel-Perfect Bus Conductor Network (Matches AigentX Reference Architecture)
+   Organic Synaptic Neural Tree (Bilateral Radial Hub Architecture)
    ========================================================================== */
 
 .integrations-section {
@@ -13,8 +13,8 @@
 
 .integrations-header-block {
   text-align: center;
-  max-width: 820px;
-  margin: 0 auto 50px;
+  max-width: 840px;
+  margin: 0 auto 48px;
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
@@ -49,472 +49,577 @@
   line-height: 1.6;
 }
 
-/* ─── Outer Diagram Canvas Container ───────────────────────────────────── */
-.integrations-diagram-wrap {
+/* ─── Synaptic Canvas Wrapper ───────────────────────────────────────────── */
+.synaptic-canvas-wrap {
   position: relative;
-  background: rgba(11, 14, 21, 0.85);
+  background: radial-gradient(circle at center, rgba(16, 23, 36, 0.6) 0%, rgba(8, 11, 17, 0.96) 80%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 107, 53, 0.22);
-  border-radius: 20px;
-  padding: 36px 28px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(255, 107, 53, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 0 60px rgba(0, 240, 255, 0.02);
+  min-height: 520px;
+  overflow: hidden;
 }
 
-/* Subtle background tech grid */
-.integrations-grid-bg {
+/* Ambient Radial Glow */
+.synaptic-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.07) 0%, rgba(255, 107, 53, 0.04) 40%, transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+/* Subtle Tech Dot Grid */
+.synaptic-grid-bg {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
   pointer-events: none;
-  border-radius: 20px;
+  border-radius: 24px;
+  opacity: 0.5;
 }
 
-/* ─── Header Bars inside Diagram (Sources & Actions) ───────────────────── */
-.diagram-bar {
+/* Dynamic SVG Connection Layer */
+.synaptic-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+/* SVG Path Styles */
+.synaptic-wire-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1.5px;
+  transition: stroke 0.35s ease, stroke-width 0.35s ease, filter 0.35s ease;
+}
+
+.synaptic-wire-active {
+  stroke: #00F0FF !important;
+  stroke-width: 2.2px !important;
+  filter: drop-shadow(0 0 6px #00F0FF) !important;
+}
+
+.synaptic-wire-source-active {
+  stroke: #FF6B35 !important;
+  stroke-width: 2.2px !important;
+  filter: drop-shadow(0 0 6px #FF6B35) !important;
+}
+
+/* Traveling Neon Laser Pulse */
+.synaptic-wire-pulse {
+  fill: none;
+  stroke-width: 2px;
+  stroke-dasharray: 24 160;
+  animation: synapticLaserTraveling 3.5s linear infinite;
+  pointer-events: none;
+}
+
+.pulse-wire-left {
+  stroke: url(#grad-left-wire);
+}
+
+.pulse-wire-right {
+  stroke: url(#grad-right-wire);
+}
+
+@keyframes synapticLaserTraveling {
+  0% {
+    stroke-dashoffset: 368;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ─── 3-Column Synaptic Layout ─────────────────────────────────────────── */
+.synaptic-stage-layout {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 440px;
+  padding: 10px 0;
+}
+
+/* ─── Left & Right Wings (Ingestion & Destinations) ─────────────────────── */
+.synaptic-wing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 24px;
+}
+
+.wing-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   color: var(--text-muted, #7B849B);
   text-transform: uppercase;
+  padding: 0 8px;
 }
 
-.diagram-bar-title {
+.wing-tag {
   color: #FFFFFF;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.diagram-bar-count {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.wing-count {
   color: var(--copper, #FF6B35);
   font-weight: 600;
 }
 
-.live-signal-dot {
-  width: 6px;
-  height: 6px;
-  background: #00F0FF;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #00F0FF;
-  animation: liveSignalPulse 1.8s infinite ease-in-out;
+.synaptic-wing-right .wing-count {
+  color: #00F0FF;
 }
 
-@keyframes liveSignalPulse {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.4); opacity: 1; filter: drop-shadow(0 0 4px #00F0FF); }
+/* Branch Rows (Outer + Inner Nodes) */
+.synaptic-branch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-/* ─── Cards Grid Rows (6 Columns Guaranteed Visible) ───────────────────── */
-.integrations-cards-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-  position: relative;
-  z-index: 5;
+.synaptic-wing-left .synaptic-branch-row {
+  flex-direction: row; /* Outer left, Inner right */
 }
 
-.integration-card {
-  position: relative;
-  background: rgba(16, 21, 31, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 16px 12px;
+.synaptic-wing-right .synaptic-branch-row {
+  flex-direction: row; /* Inner left, Outer right */
+}
+
+/* ─── Synaptic App Node ─────────────────────────────────────────────────── */
+.synaptic-node {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 8px;
   cursor: pointer;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
 
-.integration-card:hover {
-  transform: translateY(-4px);
-  background: rgba(22, 29, 44, 0.98);
-  border-color: var(--copper, #FF6B35);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 107, 53, 0.3);
+.synaptic-node:focus-visible {
+  outline: 2px solid #00F0FF;
+  outline-offset: 4px;
+  border-radius: 16px;
 }
 
-.integration-action-card:hover {
-  border-color: #00F0FF;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
-}
-
-.integration-card-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+.node-squircle {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(18, 24, 35, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  transition: all 0.3s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
-.integration-card:hover .integration-card-icon {
-  background: rgba(255, 107, 53, 0.18);
-  color: var(--copper, #FF6B35);
-  transform: scale(1.08);
+.synaptic-node:hover {
+  transform: translateY(-4px);
 }
 
-.integration-action-card:hover .integration-card-icon {
-  background: rgba(0, 240, 255, 0.18);
-  color: #00F0FF;
+.synaptic-node:hover .node-squircle {
+  border-color: #00F0FF;
+  background: rgba(24, 32, 48, 0.98);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 240, 255, 0.35);
+  transform: scale(1.06);
 }
 
-.integration-card-name {
+.synaptic-wing-left .synaptic-node:hover .node-squircle {
+  border-color: var(--copper, #FF6B35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 107, 53, 0.35);
+}
+
+/* Soft Glow Halo (Like Linear in reference screenshot) */
+.synaptic-node.is-glowing-aura .node-squircle {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 240, 255, 0.22);
+}
+
+.synaptic-wing-left .synaptic-node.is-glowing-aura .node-squircle {
+  border-color: rgba(255, 107, 53, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 107, 53, 0.22);
+}
+
+/* Icon internal styling */
+.node-squircle svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.synaptic-node:hover .node-squircle svg {
+  transform: scale(1.1);
+}
+
+/* Node Labels */
+.node-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.node-label {
   font-family: var(--font-heading, sans-serif);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #FFFFFF;
   line-height: 1.2;
 }
 
-.integration-card-role {
+.node-sub {
   font-family: var(--font-mono, monospace);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   color: var(--text-muted, #7B849B);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
-/* ─── Circuit Bus Network (Pixel-Perfect Alignment with Cards) ─────────── */
-.circuit-bus-network {
-  position: relative;
-  width: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.bus-stems-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-  width: 100%;
-  height: 28px;
-}
-
-.bus-stem {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  height: 100%;
-}
-
-.stem-line {
-  width: 1.5px;
-  height: 100%;
-  background: rgba(255, 107, 53, 0.35);
-  transition: all 0.3s ease;
-}
-
-.lower-bus .stem-line {
-  background: rgba(0, 240, 255, 0.32);
-}
-
-.bus-stem.is-active .stem-line {
-  background: #FF6B35;
-  box-shadow: 0 0 10px #FF6B35;
-  width: 2.5px;
-}
-
-.lower-bus .bus-stem.is-active .stem-line {
-  background: #00F0FF;
-  box-shadow: 0 0 10px #00F0FF;
-  width: 2.5px;
-}
-
-/* Horizontal Bus Rail spanning from Col 1 center to Col 6 center */
-.bus-horizontal-rail {
-  position: relative;
-  height: 2px;
-  margin: 0 calc(100% / 12);
-  background: rgba(255, 107, 53, 0.35);
-  box-shadow: 0 0 8px rgba(255, 107, 53, 0.2);
-  overflow: hidden;
-}
-
-.lower-bus .bus-horizontal-rail {
-  background: rgba(0, 240, 255, 0.32);
-  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
-}
-
-/* Traveling pulse across rail */
-.rail-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, #FF6B35, #FFFFFF, #FF6B35, transparent);
-  filter: drop-shadow(0 0 8px #FF6B35);
-  animation: railScanPulse 3.5s linear infinite;
-}
-
-.lower-bus .rail-glow {
-  background: linear-gradient(90deg, transparent, #00F0FF, #FFFFFF, #00F0FF, transparent);
-  filter: drop-shadow(0 0 8px #00F0FF);
-  animation: railScanPulse 3.5s linear infinite reverse;
-}
-
-@keyframes railScanPulse {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(850%); }
-}
-
-/* Center vertical trunks to/from Core */
-.bus-trunk-down,
-.bus-trunk-up {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  height: 32px;
-}
-
-.trunk-line {
-  width: 2px;
-  height: 100%;
-  background: #FF6B35;
-  box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
-  position: relative;
-  overflow: hidden;
-}
-
-.lower-bus .trunk-line {
-  background: #00F0FF;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
-}
-
-.trunk-pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 18px;
-  background: #FFFFFF;
-  box-shadow: 0 0 12px #FFFFFF;
-  animation: trunkLaserFlow 1.8s ease-in-out infinite;
-}
-
-@keyframes trunkLaserFlow {
-  0% { transform: translateY(-100%); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translateY(200%); opacity: 0; }
-}
-
-/* ─── Central Processor Node with + Crosshair Reticles ─────────────────── */
-.integrations-core-row {
+/* ─── Center Core Hub ──────────────────────────────────────────────────── */
+.synaptic-center-hub {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  padding: 0 10px;
 }
 
-.integration-core-box {
-  position: relative;
-  background: #090C13 !important;
-  border: 1px solid rgba(0, 240, 255, 0.6) !important;
-  border-radius: 8px;
-  padding: 16px 36px;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  opacity: 1 !important;
-  visibility: visible !important;
-  box-shadow: 0 0 35px rgba(0, 240, 255, 0.22), inset 0 0 20px rgba(0, 240, 255, 0.1);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.integration-core-box:hover {
-  transform: scale(1.04);
-  border-color: #00F0FF !important;
-  box-shadow: 0 0 50px rgba(0, 240, 255, 0.4), inset 0 0 30px rgba(0, 240, 255, 0.2);
-}
-
-.integration-core-box.is-processing {
-  border-color: #FF6B35 !important;
-  box-shadow: 0 0 45px rgba(255, 107, 53, 0.45), inset 0 0 25px rgba(255, 107, 53, 0.2);
-}
-
-.integration-core-box.is-firing {
-  animation: coreFiringShockwave 0.8s ease-out;
-}
-
-@keyframes coreFiringShockwave {
-  0% { transform: scale(1); box-shadow: 0 0 0px #00F0FF; }
-  50% { transform: scale(1.08); box-shadow: 0 0 80px #00F0FF, 0 0 40px #FF6B35; }
-  100% { transform: scale(1); }
-}
-
-/* 4 Corner Crosshairs (+ reticles matching reference image) */
-.reticle-corner {
+/* Concentric Sonar Ripple Rings */
+.sonar-rings-container {
   position: absolute;
-  color: rgba(0, 240, 255, 0.9);
-  font-family: var(--font-mono, monospace);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sonar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.2);
   pointer-events: none;
 }
-.reticle-tl { top: -8px; left: -8px; }
-.reticle-tr { top: -8px; right: -8px; }
-.reticle-bl { bottom: -8px; left: -8px; }
-.reticle-br { bottom: -8px; right: -8px; }
 
-.core-indicator-dot {
-  width: 9px;
-  height: 9px;
+.sonar-ring.ring-1 {
+  width: 100px;
+  height: 100px;
+  animation: sonarWave 4s ease-out infinite;
+}
+
+.sonar-ring.ring-2 {
+  width: 135px;
+  height: 135px;
+  animation: sonarWave 4s ease-out 1s infinite;
+}
+
+.sonar-ring.ring-3 {
+  width: 170px;
+  height: 170px;
+  animation: sonarWave 4s ease-out 2s infinite;
+}
+
+.sonar-ring.ring-4 {
+  width: 210px;
+  height: 210px;
+  animation: sonarWave 4s ease-out 3s infinite;
+}
+
+@keyframes sonarWave {
+  0% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.75);
+    border-color: rgba(0, 240, 255, 0.4);
+  }
+  50% {
+    opacity: 0.35;
+    border-color: rgba(0, 240, 255, 0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3);
+    border-color: rgba(0, 240, 255, 0);
+  }
+}
+
+/* Synapse Core Box */
+.synapse-core-box {
+  position: relative;
+  z-index: 3;
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.16) 0%, rgba(13, 18, 28, 0.96) 75%);
+  border: 1.5px solid rgba(0, 240, 255, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 240, 255, 0.25), inset 0 0 16px rgba(0, 240, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.synapse-core-box:hover {
+  transform: scale(1.08);
+  border-color: #00F0FF;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 45px rgba(0, 240, 255, 0.5), inset 0 0 24px rgba(0, 240, 255, 0.3);
+}
+
+.synapse-core-box.is-firing {
+  border-color: #00FF9D;
+  box-shadow: 0 0 55px rgba(0, 255, 157, 0.7), inset 0 0 30px rgba(0, 255, 157, 0.4);
+  transform: scale(1.12);
+}
+
+/* Port Dots on Core Hub */
+.core-ports {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.core-ports-left {
+  left: -4px;
+}
+
+.core-ports-right {
+  right: -4px;
+}
+
+.port-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: #00F0FF;
-  border-radius: 2px;
-  box-shadow: 0 0 10px #00F0FF;
-  animation: coreDotBlink 1.5s infinite ease-in-out;
+  box-shadow: 0 0 8px #00F0FF;
+  transition: all 0.3s ease;
 }
 
-@keyframes coreDotBlink {
-  0%, 100% { opacity: 0.7; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 6px #00F0FF); }
+.port-dot.is-active {
+  background: #00FF9D;
+  box-shadow: 0 0 14px #00FF9D;
+  transform: scale(1.6);
 }
 
-.core-label-title {
+.core-symbol-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.core-symbol-inner {
+  animation: coreGlowPulse 3s infinite ease-in-out;
+}
+
+@keyframes coreGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.9));
+    transform: scale(1.05);
+  }
+}
+
+.core-caption {
+  margin-top: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.core-caption-title {
   font-family: var(--font-heading, sans-serif);
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-size: 0.86rem;
+  font-weight: 700;
   color: #FFFFFF;
-  letter-spacing: 0.04em;
 }
 
-.core-label-tag {
+.core-caption-sub {
   font-family: var(--font-mono, monospace);
-  font-size: 0.65rem;
-  color: #00F0FF;
-  letter-spacing: 0.08em;
+  font-size: 0.62rem;
+  color: var(--copper, #FF6B35);
+  letter-spacing: 0.06em;
 }
 
-/* ─── Bottom Live Telemetry Status Ticker & Interactive Test Trigger ────── */
-.integrations-telemetry-bar {
-  margin-top: 36px;
+/* ─── Bottom Telemetry Status Bar ──────────────────────────────────────── */
+.synaptic-telemetry-bar {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 20px;
-  background: rgba(14, 18, 27, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.74rem;
-  opacity: 1 !important;
-  visibility: visible !important;
+  position: relative;
+  z-index: 5;
 }
 
 .telemetry-status-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
   color: var(--text-secondary, #9DA5B4);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.pulse-dot-green {
-  width: 7px;
-  height: 7px;
-  background: #10B981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #10B981;
-}
-
 .status-highlight {
-  color: var(--copper, #FF6B35);
-  font-weight: 700;
-}
-
-.status-speed {
   color: #00F0FF;
   font-weight: 700;
 }
 
+.status-speed {
+  color: #00FF9D;
+  font-weight: 700;
+}
+
 .status-firing {
-  color: #F59E0B;
+  color: #FF6B35;
   font-weight: 700;
 }
 
 .status-success {
-  color: #10B981;
+  color: #00FF9D;
   font-weight: 700;
 }
 
+.pulse-dot-green {
+  width: 7px;
+  height: 7px;
+  background: #00FF9D;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00FF9D;
+  animation: liveSignalPulse 1.8s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
 .integration-test-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: rgba(255, 107, 53, 0.12);
-  border: 1px solid var(--copper, #FF6B35);
-  color: var(--copper, #FF6B35);
-  padding: 6px 14px;
-  border-radius: 6px;
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  color: #FFFFFF;
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 100px;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
 .integration-test-btn:hover {
   background: var(--copper, #FF6B35);
-  color: #FFFFFF;
-  box-shadow: 0 0 16px rgba(255, 107, 53, 0.5);
-  transform: translateY(-1px);
+  color: #060709;
+  border-color: var(--copper, #FF6B35);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+  transform: translateY(-2px);
 }
 
-/* ─── Responsive Media Queries ─────────────────────────────────────────── */
-@media (max-width: 1199px) {
-  .integrations-cards-row {
-    grid-template-columns: repeat(3, 1fr);
+.integration-test-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Responsive Adjustments ───────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .synaptic-canvas-wrap {
+    padding: 24px 16px;
+  }
+
+  .synaptic-stage-layout {
     gap: 12px;
   }
-  .circuit-bus-network {
-    display: none; /* On smaller screens, switch to clean card grid without squished bus lines */
+
+  .synaptic-branch-row {
+    gap: 14px;
   }
-  .integrations-core-row {
-    padding: 24px 0;
+
+  .node-squircle {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .node-squircle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .node-label {
+    font-size: 0.75rem;
+  }
+
+  .node-sub {
+    font-size: 0.55rem;
+  }
+
+  .synapse-core-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 18px;
   }
 }
 
 @media (max-width: 767px) {
-  .integrations-section {
-    padding: 70px 0 90px;
+  .synaptic-canvas-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 14px;
   }
-  .integrations-diagram-wrap {
-    padding: 24px 16px;
+
+  .synaptic-stage-layout {
+    min-width: 640px; /* Enable horizontal pan so beautiful tree layout stays intact */
   }
-  .integrations-cards-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  .integration-core-box {
-    padding: 12px 20px;
-    width: 100%;
-    justify-content: center;
-  }
-  .integrations-telemetry-bar {
+
+  .synaptic-telemetry-bar {
     flex-direction: column;
     align-items: flex-start;
   }

@@ -1,13 +1,11 @@
 /**
- * VIKRAM.DEV — HeyGen AI Introduction Video Controller (About Section Integration)
+ * VIKRAM.DEV — Personal Introduction Video Controller (About Section Integration)
  * 
- * Manages stateful activation of the HeyGen introduction video player:
- * - Positioned within the About section 16:9 visual card (matching workspace photo)
- * - Zero initial performance penalty; iframe is only loaded when user activates
- * - Seamless crossfade between workspace photography and HeyGen video
- * - High-tech loading placeholder shown while the video stream connects & buffers
+ * Manages stateful activation of the digital twin introduction video player:
+ * - Direct local HTML5 <video> playback from /assets/vikram-twin.mp4 for 0ms instant start
+ * - Seamless crossfade between workspace photography and video
  * - Synchronized with both the on-card "MEET MY DIGITAL TWIN" button and header speaker icon
- * - Plays video until complete (measured from actual playback start) or until user clicks Return to Photo
+ * - Auto-closes the exact millisecond video playback finishes
  * - Cleanly cuts off audio on close to eliminate background sound leakage
  */
 import { soundEngine } from './audio-feedback.js';
@@ -17,6 +15,8 @@ class AboutVideoState {
     this.isActive = false;
     this.isPlaying = false;
     this.isLoaded = false;
+    this.videoEl = null;
+    this.videoSrc = '/assets/vikram-twin.mp4';
     this.iframe = null;
     this.embedUrl = 'https://app.heygen.com/embeds/ef14b6707b8444708e95758417222c17';
     this.visualBox = null;
@@ -29,9 +29,8 @@ class AboutVideoState {
     this.unloadTimeout = null;
     this.autoReturnTimer = null;
     this.videoStartTimeout = null;
-    this.failsafeTimeout = null;
-    this.videoDuration = 10110; // Exact HeyGen video duration: 10.11s
-    this.streamBuffer = 900;    // Time for HeyGen player to decode stream after iframe loads
+    this.fallbackStartTimeout = null;
+    this.videoDuration = 10200; // Fallback duration (~10.20s for vikram-twin.mp4)
   }
 
   init() {
@@ -79,17 +78,6 @@ class AboutVideoState {
         this.deactivate();
       });
     }
-
-    // 4. Global window message listener for cross-origin completion event (if emitted by player)
-    window.addEventListener('message', (e) => {
-      if (!this.isActive) return;
-      try {
-        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-        if (data?.event === 'ended' || data?.type === 'ended' || data?.status === 'completed' || data?.action === 'ended') {
-          this.deactivate();
-        }
-      } catch (_) {}
-    });
   }
 
   toggle() {
@@ -117,7 +105,7 @@ class AboutVideoState {
     this.visualBox.classList.add('video-active');
     this.videoContainer.setAttribute('aria-hidden', 'false');
 
-    // 2. Display the sleek Loading Placeholder immediately
+    // 2. Display the Loading Placeholder immediately
     if (this.placeholder) {
       this.placeholder.classList.add('is-visible');
     }
@@ -149,9 +137,59 @@ class AboutVideoState {
       }
     }
 
-    // 6. Mount or reload HeyGen iframe with autoplay & unmuted sound
-    const playerSrc = `${this.embedUrl}?autoplay=1&muted=0`;
+    // 6. Play native HTML5 video directly for instant 0ms start
+    if (this.videoSrc) {
+      if (!this.videoEl) {
+        this.videoEl = document.createElement('video');
+        this.videoEl.src = this.videoSrc;
+        this.videoEl.playsInline = true;
+        this.videoEl.preload = 'auto';
+        this.videoEl.setAttribute('playsinline', '');
+        this.videoEl.setAttribute('webkit-playsinline', '');
+        this.videoEl.style.width = '100%';
+        this.videoEl.style.height = '100%';
+        this.videoEl.style.objectFit = 'cover';
 
+        this.videoEl.addEventListener('playing', () => {
+          this.startVideoPlayback();
+        });
+
+        this.videoEl.addEventListener('ended', () => {
+          this.deactivate();
+        });
+
+        this.videoEl.addEventListener('error', () => {
+          console.warn('[AboutVideo] Native video failed to load, falling back to iframe');
+          this.loadIframeFallback();
+        });
+
+        this.videoFrameWrap.appendChild(this.videoEl);
+      }
+
+      this.videoEl.muted = false;
+      this.videoEl.currentTime = 0;
+      const playPromise = this.videoEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          console.warn('[AboutVideo] Video autoplay blocked, retrying muted:', err);
+          this.videoEl.muted = true;
+          this.videoEl.play();
+        });
+      }
+    } else {
+      this.loadIframeFallback();
+    }
+
+    // Safety fallback timer
+    this.fallbackStartTimeout = setTimeout(() => {
+      if (this.isActive && !this.isPlaying) {
+        this.startVideoPlayback();
+      }
+    }, 2500);
+  }
+
+  loadIframeFallback() {
+    const playerSrc = `${this.embedUrl}?autoplay=1&muted=0`;
     if (!this.iframe) {
       this.iframe = document.createElement('iframe');
       this.iframe.width = '560';
@@ -163,45 +201,15 @@ class AboutVideoState {
       this.iframe.setAttribute('loading', 'eager');
 
       this.iframe.addEventListener('load', () => {
-        this.handleIframeLoaded();
+        this.startVideoPlayback();
       });
 
       this.iframe.src = playerSrc;
       this.videoFrameWrap.appendChild(this.iframe);
       this.isLoaded = true;
     } else {
-      const onLoad = () => {
-        this.handleIframeLoaded();
-        this.iframe.removeEventListener('load', onLoad);
-      };
-      this.iframe.addEventListener('load', onLoad, { once: true });
       this.iframe.src = playerSrc;
     }
-
-    // 7. Auto-transition fallback (3.8s) in case HeyGen iframe onload event is delayed by 3rd-party analytics
-    this.fallbackStartTimeout = setTimeout(() => {
-      if (this.isActive && !this.isPlaying) {
-        this.startVideoPlayback();
-      }
-    }, 3800);
-
-    // 8. Safety failsafe timeout (30s) in case network is completely stalled
-    this.failsafeTimeout = setTimeout(() => {
-      if (this.isActive && !this.isPlaying) {
-        console.warn('[AboutVideo] Stream loading timeout reached.');
-      }
-    }, 30000);
-  }
-
-  handleIframeLoaded() {
-    if (!this.isActive) return;
-
-    // Once the iframe document loads, allow a brief buffer for video element initialization
-    if (this.videoStartTimeout) clearTimeout(this.videoStartTimeout);
-    this.videoStartTimeout = setTimeout(() => {
-      if (!this.isActive) return;
-      this.startVideoPlayback();
-    }, this.streamBuffer);
   }
 
   startVideoPlayback() {
@@ -221,14 +229,16 @@ class AboutVideoState {
       if (meta) meta.textContent = 'Playing • Click Photo to return';
     }
 
-    // Automatically return to photo ONLY after the video has actually finished playing
-    // Video runtime is 10.11s + 1.2s ending buffer
+    // Fallback auto-return in case ended event does not fire
     if (this.autoReturnTimer) clearTimeout(this.autoReturnTimer);
+    const runtimeMs = (this.videoEl && Number.isFinite(this.videoEl.duration) && this.videoEl.duration > 0)
+      ? Math.ceil(this.videoEl.duration * 1000)
+      : this.videoDuration;
     this.autoReturnTimer = setTimeout(() => {
       if (this.isActive) {
         this.deactivate();
       }
-    }, this.videoDuration + 1200);
+    }, runtimeMs + 1000);
   }
 
   clearAllTimers() {
@@ -248,10 +258,6 @@ class AboutVideoState {
       clearTimeout(this.fallbackStartTimeout);
       this.fallbackStartTimeout = null;
     }
-    if (this.failsafeTimeout) {
-      clearTimeout(this.failsafeTimeout);
-      this.failsafeTimeout = null;
-    }
   }
 
   deactivate() {
@@ -261,6 +267,14 @@ class AboutVideoState {
 
     // Clear all pending playback timers
     this.clearAllTimers();
+
+    // Pause native video immediately to eliminate any sound leak
+    if (this.videoEl) {
+      try {
+        this.videoEl.pause();
+        this.videoEl.currentTime = 0;
+      } catch (_) {}
+    }
 
     // Crossfade back to workspace image
     this.visualBox.classList.remove('video-active');
@@ -288,12 +302,12 @@ class AboutVideoState {
       btn.setAttribute('aria-label', 'Meet My Digital Twin (Interactive Briefing)');
     });
 
-    // Stop iframe audio after crossfade completes
+    // Stop iframe audio after crossfade completes if iframe fallback was active
     this.unloadTimeout = setTimeout(() => {
       if (!this.isActive && this.iframe) {
         this.iframe.src = 'about:blank';
       }
-    }, 700);
+    }, 400);
   }
 }
 
